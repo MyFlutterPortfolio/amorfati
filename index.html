@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111216">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AMOR FATI — bitta Android telefonda 2–4 do‘st o‘ynaydigan, 3D doskali oflayn party game. APK’ni kanalsiz yuklab oling.">
+  <link rel="canonical" href="https://myflutterportfolio.github.io/amorfati/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preload" href="styles.css" as="style">
+  <link rel="stylesheet" href="styles.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uz_UZ">
+  <meta property="og:site_name" content="AMOR FATI">
+  <meta property="og:title" content="AMOR FATI — Bir telefon. To‘rt do‘st.">
+  <meta property="og:description" content="Haqiqiy 3D doska, kutilmagan sinovlar. Oflayn, reklamasiz va kanalsiz.">
+  <meta property="og:url" content="https://myflutterportfolio.github.io/amorfati/">
+  <meta property="og:image" content="https://myflutterportfolio.github.io/amorfati/assets/og-cover.jpg">
+  <meta property="og:image:alt" content="AMOR FATI — O‘zbekistonda yaratilgan 3D party game">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AMOR FATI — Bir telefon. To‘rt do‘st.">
+  <meta name="twitter:description" content="Haqiqiy 3D doska, kutilmagan sinovlar. Oflayn, reklamasiz va kanalsiz.">
+  <meta name="twitter:image" content="https://myflutterportfolio.github.io/amorfati/assets/og-cover.jpg">
+  <title>AMOR FATI — Bir telefon. To‘rt do‘st.</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Asosiy qismga o‘tish</a>
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top" aria-label="AMOR FATI bosh sahifa">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M16 3.5c-6.9 0-12.5 5.6-12.5 12.5S9.1 28.5 16 28.5 28.5 22.9 28.5 16 22.9 3.5 16 3.5Zm0 4.2a8.3 8.3 0 1 1 0 16.6 8.3 8.3 0 0 1 0-16.6Zm0 4a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6Z" fill="currentColor" fill-rule="evenodd"/>
+        <circle cx="16" cy="16" r="1.7" fill="#111216"/>
+      </svg>
+      <span>AMOR FATI</span>
+    </a>
+    <a class="header-download" id="header-download" href="#download" hidden>Yuklab olish</a>
+  </header>
+
+  <main id="main">
+    <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Oflayn 3D party game <span class="eyebrow-divider">·</span> Android</p>
+        <h1 id="hero-title">Bir telefon.<br><span>To‘rt do‘st.</span></h1>
+        <p class="hero-lede">Bitta telefonda birga o‘ynang. 3D doska, 60 soniyalik jonli sinovlar — internetsiz va kanalsiz.</p>
+
+        <div class="device-note" id="webview-warning" role="note" hidden>
+          <div class="warning-copy">
+            <span class="warning-icon" aria-hidden="true">!</span>
+            <p>Yuklash boshlanmasa, tepada <strong>⋮</strong> ni bosib <strong>“Chrome’da ochish”</strong>ni tanlang.</p>
+          </div>
+          <button class="copy-button" id="copy-link" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6.5" y="6.5" width="10" height="11" rx="2"/><path d="M13.5 6.5V4a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 4v8A1.5 1.5 0 0 0 4 13.5h2.5"/></svg>
+            Havolani nusxalash
+          </button>
+        </div>
+
+        <div class="download-area" id="download" aria-live="polite">
+          <div class="platform-panel" id="android-panel" hidden>
+            <a class="button button-primary" id="download-link" href="https://github.com/MyFlutterPortfolio/amorfati/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>
+              <span id="download-label">Android uchun yuklab olish</span>
+            </a>
+          <div class="desktop-qr" id="desktop-qr" hidden>
+            <div class="qr-frame" id="qr-output" aria-label="Yuklab olish sahifasining QR kodi"></div>
+            <p>Telefoningiz kamerasi bilan skanerlab, yuklab oling.</p>
+          </div>
+            <p class="download-fallback" id="download-fallback" hidden>Yuklash boshlanmadimi? <a id="retry-link" href="https://github.com/MyFlutterPortfolio/amorfati/releases/latest" target="_blank" rel="noopener">Qayta urinish</a><span id="webview-retry-hint" hidden> · Brauzer menyusidan Chrome’da oching.</span></p>
+          </div>
+          <div class="platform-panel ios-panel" id="ios-panel" hidden>
+            <p class="ios-note">Hozircha faqat Android uchun (iOS versiya tez kunda).</p>
+            <button class="button button-primary" id="ios-share" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+              Android’li do‘stingga yuborish
+            </button>
+          </div>
+        </div>
+
+        <p class="trust-line" id="trust-line">
+          <span id="release-version">v1.0.0</span><span class="trust-separator">·</span>
+          <span id="release-size">63.21 MB</span><span class="trust-separator">·</span>
+          <span>Reklamasiz</span><span class="trust-separator" id="downloads-separator" hidden>·</span>
+          <span id="download-count" hidden></span>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div>
+        <div class="art-orbit orbit-two"></div>
+        <div class="spiral-stage">
+          <div class="spiral-board" id="spiral-board"></div>
+          <div class="spiral-core"><span class="core-ring"></span><span class="core-point"></span></div>
+        </div>
+        <div class="art-caption"><span class="caption-line"></span><span>60 soniya. Qaror seniki.</span></div>
+        <div class="art-legend"><span><i class="legend-dot gold"></i> Do‘stlar</span><span><i class="legend-dot indigo"></i> Kutilmagan sinov</span></div>
+      </div>
+    </section>
+
+    <section class="gameplay section-wrap" aria-labelledby="gameplay-title">
+      <div class="section-heading">
+        <p class="eyebrow">O‘yin ichidan</p>
+        <h2 id="gameplay-title">Soxta reklama emas.</h2>
+        <p>Montaj yo‘q. Ekranda nimani ko‘rsang, telefoningda ham xuddi shu ishlaydi.</p>
+      </div>
+      <div class="phone-scene">
+        <div class="phone-frame">
+          <div class="phone-sensor" aria-hidden="true"></div>
+          <video class="gameplay-video" id="gameplay-video" poster="assets/poster.jpg" muted loop playsinline preload="none" aria-label="AMOR FATI o‘yinidan qisqa lavha" hidden></video>
+          <img class="gameplay-poster" id="gameplay-poster" src="assets/poster.jpg" alt="AMOR FATI o‘yinidagi 3D doska va o‘yinchilar holati" loading="lazy" width="720" height="1280">
+          <div class="phone-home" aria-hidden="true"></div>
+        </div>
+        <div class="phone-side-note"><span class="note-mark">↗</span><span>Oflayn rejimda ham<br>o‘sha 3D tajriba.</span></div>
+      </div>
+      <p class="media-note" id="media-note">Haqiqiy o‘yin tasviri. Qisqa gameplay videosi keyinroq qo‘shiladi.</p>
+    </section>
+
+    <section class="features section-wrap" aria-labelledby="features-title">
+      <div class="section-heading section-heading-wide">
+        <p class="eyebrow">Bir telefonda, birga</p>
+        <h2 id="features-title">Oddiy qoidalar.<br>Ko‘p kutilmagan lahzalar.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-offline">
+          <div class="feature-symbol offline-symbol" aria-hidden="true"><span></span></div>
+          <h3>100% oflayn</h3>
+          <p>Internet ham, Wi‑Fi ham shart emas. O‘yinni oching va davrani boshlang.</p>
+          <span class="feature-foot">Tarmoqsiz ishlaydi</span>
+        </article>
+        <article class="feature-card feature-board">
+          <div class="mini-board" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><b>↗</b></div>
+          <h3>3D spiral doska</h3>
+          <p>Zar tashlang, yurishni kuzating va Qora Tuynukdagi navbatni kuting.</p>
+          <span class="feature-foot">Haqiqiy 3D sahna</span>
+        </article>
+        <article class="feature-card feature-people">
+          <div class="player-orbit" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><i></i></div>
+          <h3>2–4 do‘st. 1 telefon.</h3>
+          <p>Telefonni navbat bilan uzating. Har kimning yurishi ekranda ko‘rinadi.</p>
+          <span class="feature-foot">Bir joyda, birga</span>
+        </article>
+        <article class="feature-card feature-honest">
+          <div class="honest-mark" aria-hidden="true">✓</div>
+          <h3>Halol kirish</h3>
+          <p>Reklama yo‘q. Ro‘yxatdan o‘tish yo‘q. Telegram kanalga obuna shart emas.</p>
+          <span class="feature-foot">Yuklab oling va o‘ynang</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="install section-wrap" id="install" aria-labelledby="install-title">
+      <div class="install-copy">
+        <p class="eyebrow">Android uchun</p>
+        <h2 id="install-title">Yuklang.<br>O‘rnating.<br>Birga boshlang.</h2>
+        <p class="install-intro">APK — Android ilovasini o‘rnatish fayli. Uch qadam kifoya.</p>
+        <div class="security-note" id="security-note" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.7 2.9 8.5 7 10 4.1-1.5 7-5.3 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span><a id="virustotal-link" href="#" target="_blank" rel="noopener">VirusTotal’da tekshirilgan</a><small>Mustaqil tekshiruv natijasiga o‘tish</small></span>
+        </div>
+      </div>
+      <ol class="install-steps">
+        <li><span class="step-number">1</span><div><h3>APK faylni yuklab oling</h3><p>Yuqoridagi tugma so‘nggi reliz faylini ochadi.</p></div></li>
+        <li><span class="step-number">2</span><div><h3>O‘rnatishga ruxsat bering</h3><p>Android so‘rasa, brauzeringiz uchun “Ushbu manbadan o‘rnatish”ni yoqing.</p></div></li>
+        <li><span class="step-number">3</span><div><h3>O‘yinni oching</h3><p>2–4 do‘stni yig‘ing va bir telefonni navbat bilan uzating.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer section-wrap">
+    <div class="footer-brand">
+      <a class="brand" href="#top" aria-label="Sahifa boshiga qaytish">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5c-6.9 0-12.5 5.6-12.5 12.5S9.1 28.5 16 28.5 28.5 22.9 28.5 16 22.9 3.5 16 3.5Zm0 4.2a8.3 8.3 0 1 1 0 16.6 8.3 8.3 0 0 1 0-16.6Zm0 4a4.3 4.3 0 1 0 0 8.6 4.3 4.3 0 0 0 0-8.6Z" fill="currentColor" fill-rule="evenodd"/><circle cx="16" cy="16" r="1.7" fill="#111216"/></svg>
+        <span>AMOR FATI</span>
+      </a>
+      <p>O‘zbekistonda yaratilgan.</p>
+    </div>
+    <div class="footer-actions">
+      <button class="share-button" id="share-game" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"/></svg>
+        Do‘stingni o‘yinga chaqir
+      </button>
+      <a class="footer-download" id="footer-download" href="https://github.com/MyFlutterPortfolio/amorfati/releases/latest" target="_blank" rel="noopener">APK yuklab olish</a>
+      <a class="footer-download" id="uptodown-link" href="#" target="_blank" rel="noopener" hidden>Uptodown’dan yuklab olish</a>
+    </div>
+    <div class="footer-meta"><span id="footer-version">AMOR FATI</span><span>Oflayn party game</span><a href="https://github.com/MyFlutterPortfolio/amorfati" target="_blank" rel="noopener">GitHub</a></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
