@@ -5,7 +5,7 @@ const CONFIG = Object.freeze({
   repoName: 'amorfati',
   fallbackVersion: 'v1.0.0',
   fallbackSizeMB: '63.21',
-  fallbackApkUrl: 'https://github.com/MyFlutterPortfolio/amorfati/releases/latest',
+  fallbackApkUrl: 'https://github.com/MyFlutterPortfolio/amorfati/releases/download/v1.0.0/Amor-Fati-v1.0.0.apk',
   uptodownUrl: '',
   virusTotalUrl: '',
   minDownloadsToShow: 50,
