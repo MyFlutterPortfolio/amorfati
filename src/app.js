@@ -139,7 +139,7 @@ function applyReleaseData(data) {
   const version = releaseData.version || CONFIG.fallbackVersion;
   const size = releaseData.sizeMB || CONFIG.fallbackSizeMB;
   const apkUrl = releaseData.apkUrl || CONFIG.fallbackApkUrl;
-  ['download-link', 'retry-link', 'footer-download'].forEach((id) => {
+  ['download-link', 'retry-link', 'footer-download', 'header-download'].forEach((id) => {
     const link = byId(id);
     if (link) link.href = apkUrl;
   });
@@ -155,7 +155,7 @@ function applyReleaseData(data) {
     countNode.hidden = false;
     separator.hidden = false;
   } else {
-    countNode.textContent = '100% bepul';
+    countNode.textContent = 'Bepul';
     countNode.hidden = false;
     separator.hidden = false;
   }
@@ -266,6 +266,7 @@ function initializePlatform() {
     ios.hidden = false;
     if (footerDownload) footerDownload.hidden = true;
     if (headerDownload) headerDownload.hidden = true;
+    document.querySelectorAll('.install-download').forEach((link) => { link.hidden = true; });
   } else {
     android.hidden = false;
     if (environment.os === 'desktop') {
@@ -323,51 +324,38 @@ function initializeHeader() {
   if (!header || !hero) return;
   const observer = new IntersectionObserver(([entry]) => {
     header.classList.toggle('is-scrolled', !entry.isIntersecting);
-    if (byId('header-download')) byId('header-download').hidden = entry.isIntersecting || detectEnvironment().os === 'ios';
   }, { threshold: 0.08 });
   observer.observe(hero);
 }
 
-function initializeRevealMotion() {
-  const targets = document.querySelectorAll('.feature-card, .install-steps li, .section-heading');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.body.classList.add('motion-ready');
-  const observer = new IntersectionObserver((entries, currentObserver) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add('is-revealed');
-      currentObserver.unobserve(entry.target);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-  targets.forEach((target) => {
-    target.classList.add('reveal-pending');
-    observer.observe(target);
+function initializeMenu() {
+  const button = byId('menu-toggle');
+  const nav = byId('primary-nav');
+  if (!button || !nav) return;
+  const closeMenu = () => {
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-label', 'Menyuni ochish');
+    nav.classList.remove('is-open');
+  };
+  button.addEventListener('click', () => {
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isOpen));
+    button.setAttribute('aria-label', isOpen ? 'Menyuni ochish' : 'Menyuni yopish');
+    nav.classList.toggle('is-open', !isOpen);
   });
-}
-
-function initializeSpiral() {
-  const board = byId('spiral-board');
-  if (!board) return;
-  const fragment = document.createDocumentFragment();
-  const total = 60;
-  for (let index = 0; index < total; index += 1) {
-    const angle = index * 0.43 - Math.PI / 2;
-    const radius = 6 + (index / (total - 1)) * 41;
-    const tile = document.createElement('span');
-    tile.className = `spiral-tile${index === total - 1 ? ' is-last' : ''}`;
-    tile.textContent = String(index + 1);
-    tile.style.left = `${50 + Math.cos(angle) * radius}%`;
-    tile.style.top = `${50 + Math.sin(angle) * radius * 0.71}%`;
-    tile.style.transform = `translate(-50%,-50%) rotateZ(${angle * 57.2958}deg) translateZ(${(index % 3) * 2}px)`;
-    fragment.append(tile);
-  }
-  board.append(fragment);
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+      button.focus();
+    }
+  });
 }
 
 async function initializeGameplay() {
   const video = byId('gameplay-video');
   const poster = byId('gameplay-poster');
-  if (!video || !poster || !('IntersectionObserver' in window)) return;
+  if (!video || !poster || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const observer = new IntersectionObserver(async ([entry]) => {
     if (!entry.isIntersecting) return;
     observer.disconnect();
@@ -384,6 +372,44 @@ async function initializeGameplay() {
     }
   }, { rootMargin: '180px' });
   observer.observe(video.closest('.phone-frame'));
+}
+
+function initializeMediaToggle() {
+  const video = byId('gameplay-video');
+  const poster = byId('gameplay-poster');
+  const button = byId('media-toggle');
+  const label = byId('media-toggle-label');
+  if (!video || !poster || !button || !label) return;
+  const sync = () => {
+    const playing = !video.paused;
+    button.setAttribute('aria-pressed', String(playing));
+    button.setAttribute('aria-label', playing ? 'O‘yin lavhasini pauza qilish' : 'O‘yin lavhasini ijro etish');
+    label.textContent = playing ? 'Pauza' : 'Lavhani ko‘rish';
+  };
+  const prepare = () => {
+    if (!video.src) {
+      video.src = 'assets/gameplay.mp4';
+      video.load();
+    }
+    video.hidden = false;
+    poster.hidden = true;
+  };
+  button.addEventListener('click', () => {
+    if (video.paused) {
+      prepare();
+      video.play().catch(() => showToast('Lavhani ijro etib bo‘lmadi.'));
+    } else {
+      video.pause();
+    }
+  });
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.addEventListener('error', () => {
+    video.hidden = true;
+    poster.hidden = false;
+    showToast('Lavha yuklanmadi. Birozdan keyin qayta urinib ko‘ring.');
+  });
+  sync();
 }
 
 function renderQrFallback(target) {
@@ -557,11 +583,11 @@ function renderQrCode(text, target) {
 }
 
 function initialize() {
-  initializeSpiral();
+  initializeMenu();
   initializePlatform();
   initializeHeader();
-  initializeRevealMotion();
   initializeGameplay();
+  initializeMediaToggle();
   trackEvent('page_view', { os: detectEnvironment().os, source: document.referrer ? 'referral' : 'direct' });
   resolveReleaseData().then(applyReleaseData).catch(() => applyReleaseData(getFallbackReleaseData()));
 }

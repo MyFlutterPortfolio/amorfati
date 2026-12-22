@@ -1,21 +1,17 @@
-﻿# AMOR FATI download page
+# AMOR FATI Studio site
 
-Statik landing page va APK direct download. Ishga tushadigan sahifa uchta yengil fayldan iborat: `index.html`, `styles.css`, `app.js`. Uchalasining jami hajmi 50 KB dan kam; build va runtime kutubxonasi kerak emas.
+The public GitHub Pages site is a static Uzbek landing page for the Android game. Android source code is stored separately in the private MyFlutterPortfolio/amorfati-game repository.
 
-`src/app.js` — tahrirlash uchun o‘qilishi qulay manba. `CONFIG` shu fayl tepasida turadi. O‘zgartirgandan so‘ng ishlab chiqarish JS’ini yangilash:
+## Edit and publish
 
-```sh
-npx --yes esbuild@0.25.12 src/app.js --minify --target=es2022 --outfile=app.js
-```
+- Update index.html and styles.css for page content and design.
+- Edit src/app.js, then rebuild app.js with npx --yes esbuild@0.25.12 src/app.js --minify --target=es2022 --outfile=app.js.
+- Push main to publish through .github/workflows/pages.yml.
 
-## Mahalliy ko‘rish
+## Media
 
-Bu papkada `python -m http.server 8000` ishga tushirib `http://localhost:8000` ni oching.
+- assets/gameplay.mp4 is a short, silent gameplay excerpt. Its matching poster is assets/gameplay-poster.jpg.
+- assets/moment-*.jpg are stills used in the three play steps.
+- assets/og-cover.jpg is the social preview image.
 
-## Ixtiyoriy media
-
-- `assets/gameplay.mp4` qo‘shilsa, sahifa telefon ramkasida videoni ko‘rsatadi. Fayl bo‘lmasa, `assets/poster.jpg` qoladi.
-- `assets/og-cover.jpg` ulashish preview’i, `assets/icon.png` favicon uchun.
-- VirusTotal va Uptodown havolalari `src/app.js` dagi `CONFIG`da bo‘sh bo‘lsa ko‘rsatilmaydi.
-
-APK GitHub Releases API’dan olinadi va 15 daqiqa `localStorage`da keshlanadi. GitHub API ishlamasa, zaxira versiya va URL ishlaydi. Cookie va tashqi QR API ishlatilmaydi.
+Release details load from the public GitHub Releases API and are cached locally for 15 minutes. The page has a direct v1.1.0 fallback URL, a locally generated QR code, Android WebView help, and iOS share behavior. It has no cookie banner or bundled analytics.
